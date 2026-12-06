@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FastAPI learning path</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; color: #1f2328; line-height: 1.55; }
+  h1 { margin-bottom: 4px; }
+  h2 { margin-top: 32px; padding-bottom: 4px; border-bottom: 1px solid #d0d7de; font-size: 1.2rem; }
+  code { background: #f3f4f6; padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+  ul.tasks { list-style: none; padding: 0; }
+  ul.tasks li { display: flex; gap: 10px; padding: 4px 0; }
+  .box { flex: none; width: 18px; height: 18px; border: 1.5px solid #8c959f; border-radius: 4px; font-size: 13px; line-height: 18px; text-align: center; margin-top: 3px; }
+  li.done .box { background: #1f883d; border-color: #1f883d; color: white; }
+  li.todo { color: #57606a; }
+  .progress { height: 10px; background: #eaeef2; border-radius: 5px; overflow: hidden; margin-top: 16px; }
+  .bar { height: 100%; background: #1f883d; }
+  .count { font-size: 0.9rem; color: #57606a; margin-top: 6px; }
+</style>
+</head>
+<body>
+<h1>FastAPI learning path</h1>
+<div class="progress"><div class="bar" style="width:50%"></div></div><p class="count">24 of 48 topics covered (50%)</p>
+<p>Topics to learn as a software developer working with FastAPI, in learning order.</p>
+<p>Ticked items are ones I have covered with hands-on code.</p>
+<h2>1. Foundations</h2>
+<ul class="tasks">
+<li class="done"><span class="box">✓</span>HTTP basics: methods (GET/POST/PUT/PATCH/DELETE), status codes, headers, JSON bodies</li>
+<li class="done"><span class="box">✓</span>REST design: resources as nouns, versioned URLs like <code>/v1/...</code></li>
+<li class="done"><span class="box">✓</span>Python type hints: basic types, <code>list[str]</code>, <code>str | None</code>, <code>Literal</code>, <code>Annotated</code>; plain Python ignores them, FastAPI uses them to convert, validate and document</li>
+<li class="done"><span class="box">✓</span>async/await: what an event loop is, when <code>async def</code> helps</li>
+</ul>
+<h2>2. Core FastAPI</h2>
+<ul class="tasks">
+<li class="done"><span class="box">✓</span>Creating the app, routes, running with uvicorn</li>
+<li class="done"><span class="box">✓</span>Path parameters, query parameters, request bodies</li>
+<li class="done"><span class="box">✓</span>Pydantic models for input and output, <code>response_model</code></li>
+<li class="done"><span class="box">✓</span>Validation: <code>Field</code>, constraints, custom validators, <code>extra=&quot;forbid&quot;</code></li>
+<li class="done"><span class="box">✓</span>Automatic docs: Swagger at <code>/docs</code>, <code>/openapi.json</code></li>
+<li class="todo"><span class="box"></span>Tags, summaries and <code>responses={...}</code> so the docs are complete</li>
+</ul>
+<h2>3. Structuring a real app</h2>
+<ul class="tasks">
+<li class="todo"><span class="box"></span><code>APIRouter</code>: splitting routes into files</li>
+<li class="done"><span class="box">✓</span>Dependency injection with <code>Depends</code></li>
+<li class="todo"><span class="box"></span>Settings from environment variables (<code>pydantic-settings</code>), with no secrets in code</li>
+<li class="done"><span class="box">✓</span>Lifespan: startup and shutdown, shared clients</li>
+<li class="todo"><span class="box"></span>Project layout: <code>routers/</code>, <code>models/</code>, <code>services/</code>, <code>core/config.py</code></li>
+</ul>
+<h2>4. Errors and middleware</h2>
+<ul class="tasks">
+<li class="done"><span class="box">✓</span><code>HTTPException</code>, custom exception handlers, one consistent error shape</li>
+<li class="done"><span class="box">✓</span>Middleware: request IDs, body size limits, timing</li>
+<li class="todo"><span class="box"></span>CORS</li>
+</ul>
+<h2>5. Security</h2>
+<ul class="tasks">
+<li class="done"><span class="box">✓</span>Password hashing, JWT tokens, <code>HTTPBearer</code> / OAuth2 password flow</li>
+<li class="done"><span class="box">✓</span>Authorization: roles and scopes, 401 vs 403</li>
+<li class="done"><span class="box">✓</span>Rate limiting, input sanitisation, prompt injection</li>
+<li class="done"><span class="box">✓</span>API keys for service-to-service calls</li>
+<li class="todo"><span class="box"></span>HTTPS in production</li>
+</ul>
+<h2>6. Data</h2>
+<ul class="tasks">
+<li class="done"><span class="box">✓</span>Raw SQL with parameters, never string formatting</li>
+<li class="todo"><span class="box"></span>An ORM: SQLAlchemy (or SQLModel), with sessions handed out through <code>Depends</code></li>
+<li class="todo"><span class="box"></span>Database migrations with Alembic</li>
+<li class="todo"><span class="box"></span>Async database drivers (asyncpg for Postgres)</li>
+<li class="todo"><span class="box"></span>Pagination (limit/offset or cursor)</li>
+</ul>
+<h2>7. Talking to other services</h2>
+<ul class="tasks">
+<li class="done"><span class="box">✓</span><code>httpx.AsyncClient</code>, timeouts, error mapping</li>
+<li class="done"><span class="box">✓</span>Concurrent calls with <code>asyncio.gather</code></li>
+<li class="todo"><span class="box"></span>Retries with backoff (e.g. <code>tenacity</code>)</li>
+<li class="todo"><span class="box"></span>Background tasks (<code>BackgroundTasks</code>), and when to use a real queue (Celery, RQ)</li>
+<li class="todo"><span class="box"></span>Streaming responses (<code>StreamingResponse</code>, server-sent events)</li>
+<li class="todo"><span class="box"></span>WebSockets (basic awareness)</li>
+</ul>
+<h2>8. Testing</h2>
+<ul class="tasks">
+<li class="todo"><span class="box"></span><code>pytest</code> + FastAPI&#x27;s <code>TestClient</code> (or <code>httpx.AsyncClient</code> for async tests)</li>
+<li class="todo"><span class="box"></span>Overriding dependencies in tests (<code>app.dependency_overrides</code>)</li>
+<li class="todo"><span class="box"></span>Mocking outside calls</li>
+<li class="todo"><span class="box"></span>Test coverage</li>
+</ul>
+<h2>9. Production</h2>
+<ul class="tasks">
+<li class="done"><span class="box">✓</span>Logging with request IDs (structured logging still to do)</li>
+<li class="done"><span class="box">✓</span>Health checks (readiness checks still to do)</li>
+<li class="todo"><span class="box"></span>Docker: a Dockerfile for a service, docker-compose for several services</li>
+<li class="todo"><span class="box"></span>Running with multiple workers (<code>uvicorn --workers</code>, or gunicorn)</li>
+<li class="todo"><span class="box"></span>Pinned dependencies (<code>requirements.txt</code> with versions, or <code>uv</code> / Poetry)</li>
+<li class="todo"><span class="box"></span>Basic CI: run the tests on every push</li>
+</ul>
+<h2>10. AI and LLM services</h2>
+<ul class="tasks">
+<li class="done"><span class="box">✓</span>An LLM behind an API, structured output, guardrails</li>
+<li class="todo"><span class="box"></span>Streaming LLM responses to the client</li>
+<li class="done"><span class="box">✓</span>Exposing an API as MCP tools</li>
+<li class="todo"><span class="box"></span>Caching repeated LLM calls (in memory, or Redis)</li>
+</ul>
+<h2>Next up</h2>
+<ol class="next">
+<li>Testing: pytest, TestClient, dependency overrides</li>
+<li>APIRouter + settings: structure a service the way a team repo looks</li>
+<li>SQLAlchemy + Alembic</li>
+<li>Docker</li>
+<li>Streaming responses</li>
+</ol>
+</body>
+</html>
