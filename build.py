@@ -31,7 +31,7 @@ for line in (HERE / "README.md").read_text().splitlines():
         ticked = task.group(1) == "x"
         total += 1
         done += ticked
-        body.append(f'<li class="{"done" if ticked else "todo"}"><span class="box">{"✓" if ticked else ""}</span>{inline(task.group(2))}</li>')
+        body.append(f'<li class="{"done" if ticked else "todo"}"><span class="box">{"✓" if ticked else ""}</span><span>{inline(task.group(2))}</span></li>')
     elif number:
         body.append(f"<li>{inline(number.group(1))}</li>")
     elif line.startswith("## "):
@@ -58,7 +58,7 @@ page = f"""<!DOCTYPE html>
   body {{ font-family: -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; color: #1f2328; line-height: 1.55; }}
   h1 {{ margin-bottom: 4px; }}
   h2 {{ margin-top: 32px; padding-bottom: 4px; border-bottom: 1px solid #d0d7de; font-size: 1.2rem; }}
-  code {{ background: #f3f4f6; padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }}
+  code {{ background: #f3f4f6; padding: 1px 5px; border-radius: 4px; font-size: 0.9em; white-space: nowrap; }}
   ul.tasks {{ list-style: none; padding: 0; }}
   ul.tasks li {{ display: flex; gap: 10px; padding: 4px 0; }}
   .box {{ flex: none; width: 18px; height: 18px; border: 1.5px solid #8c959f; border-radius: 4px; font-size: 13px; line-height: 18px; text-align: center; margin-top: 3px; }}
