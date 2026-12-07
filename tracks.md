@@ -1,6 +1,6 @@
 # Python, FastAPI and AI services: learning path
 
-The same learning path, split into five parallel tracks, plus one working app that ties them together.
+The same learning path, split into five parallel tracks, plus one working app that ties them together (at the bottom).
 Ticked = covered with hands-on code.
 
 ## 1. FastAPI
@@ -168,28 +168,3 @@ Offering tools to AI apps with the Model Context Protocol, and securing them.
 - [ ] Full OAuth 2.1 flow with an authorization server
 - [ ] MCP Inspector for testing a server by hand
 - [ ] Resources and prompts (the other two MCP features besides tools)
-
-## Capstone: banking use case
-One working app: a bank customer's transactions → numbers worked out in Python → insights written by an LLM, checked, and offered as an API and as MCP tools. Each line shows which track it exercises.
-
-### In the app
-- [x] {FastAPI} Public API: login, customer summary and insights endpoints, with Swagger docs
-- [x] {FastAPI} One error shape with a request ID; middleware for request IDs and body size
-- [x] {FastAPI} Shared HTTP and LLM clients created once in the lifespan
-- [x] {Validation & security} Request models with cross-field date rules; unknown fields rejected
-- [x] {Validation & security} Password hashing, JWT login, two roles: analysts see any customer, customers only themselves
-- [x] {Validation & security} Login lockout, rate limit of 10 requests a minute, 10 KB body limit
-- [x] {Validation & security} Free text sanitised, PII masked, a prompt injection hidden in a merchant name caught
-- [x] {Microservices} A data service that owns a read-only database; the API calls it with a service key
-- [x] {Microservices} Timeouts, request IDs passed along, two calls at once, failures mapped to 502 / 503
-- [x] {LLM calls} Facts computed in Python and sent inside tags; JSON output validated with Pydantic
-- [x] {LLM calls} Guardrails: every number must come from the facts, direction check, no advice, no PII
-- [x] {LLM calls} Repair loop and a reviewer call (an LLM checking an LLM)
-- [x] {LLM calls} Prompts v1 → v2 → v3 measured on an eval set: correct story found 6/18 → 18/18
-- [x] {MCP} Two MCP tools over HTTP, bearer-token auth with scopes
-- [x] {MCP} The user's token forwarded to the API, so a customer still can't read someone else's data
-
-### Not in the app yet
-- [ ] {FastAPI} Unit tests with a fake LLM
-- [ ] {Microservices} Docker and settings from the environment
-- [ ] {LLM calls} Fine-tuning (needs data)

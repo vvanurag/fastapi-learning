@@ -28,7 +28,23 @@
   .box { flex: none; width: 15px; height: 15px; border: 1.5px solid #8c959f; border-radius: 3px; font-size: 11px; line-height: 15px; text-align: center; margin-top: 3px; }
   li.done .box { background: #1f883d; border-color: #1f883d; color: white; }
   code { background: #f3f4f6; padding: 0 4px; border-radius: 4px; font-size: 0.88em; overflow-wrap: anywhere; }
-  .capstone { margin-top: 24px; }
+  .capstone-app { margin-top: 28px; background: white; border: 1px solid #d0d7de; border-top: 4px solid #bc4c00; border-radius: 8px; padding: 18px 20px; }
+  .capstone-app h2 { margin: 0; font-size: 1.2rem; color: #bc4c00; }
+  .diagram { width: 100%; max-width: 1100px; display: block; margin: 18px auto 8px; }
+  .diagram .t { font: 600 15px -apple-system, "Segoe UI", Roboto, sans-serif; text-anchor: middle; }
+  .diagram .s { font: 12.5px -apple-system, "Segoe UI", Roboto, sans-serif; fill: #57606a; text-anchor: middle; }
+  .diagram .l { font: 11.5px -apple-system, "Segoe UI", Roboto, sans-serif; fill: #57606a; }
+  .comps { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-top: 16px; }
+  .comp { border: 1px solid #d0d7de; border-left: 4px solid var(--accent); border-radius: 6px; padding: 10px 12px; }
+  .comp-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .file { font-size: 0.95rem; font-weight: 600; background: none; padding: 0; color: var(--accent); }
+  .port { font-size: 0.75rem; color: #57606a; font-family: ui-monospace, monospace; }
+  .chips { margin: 6px 0 2px; display: flex; flex-wrap: wrap; gap: 4px; }
+  .chips .chip { margin-right: 0; }
+  .comp-desc { margin: 4px 0; font-size: 0.85rem; font-weight: 600; }
+  .comp ul { list-style: disc; padding-left: 18px; margin: 0; }
+  .comp li { display: list-item; font-size: 0.85rem; padding: 1px 0; color: #1f2328; }
+  .missing { margin: 14px 0 0; font-size: 0.85rem; color: #57606a; }
   .capstone .body { columns: 3 340px; column-gap: 28px; }
   .capstone h3 { break-after: avoid; }
   .capstone li { break-inside: avoid; }
@@ -38,37 +54,10 @@
 <body>
 <header>
 <h1>Python, FastAPI and AI services: learning path</h1>
-<p>The same learning path, split into five parallel tracks, plus one working app that ties them together.</p><p>Ticked = covered with hands-on code.</p>
+<p>The same learning path, split into five parallel tracks, plus one working app that ties them together (at the bottom).</p><p>Ticked = covered with hands-on code.</p>
 <div class="overall"><div style="width:62%"></div></div>
 <p>72 of 117 topics covered across the five tracks (62%) · <a href="list.html">see it as one list</a></p>
 </header>
-<section class="card capstone" style="--accent:#bc4c00">
-<h2>Capstone: banking use case</h2>
-<p class="desc">One working app: a bank customer&#x27;s transactions → numbers worked out in Python → insights written by an LLM, checked, and offered as an API and as MCP tools. Each line shows which track it exercises.</p>
-<div class="body">
-<h3>In the app</h3><ul>
-<li class="done"><span class="box">✓</span><span><span class="chip" style="--c:#0969da">FastAPI</span>Public API: login, customer summary and insights endpoints, with Swagger docs</span></li>
-<li class="done"><span class="box">✓</span><span><span class="chip" style="--c:#0969da">FastAPI</span>One error shape with a request ID; middleware for request IDs and body size</span></li>
-<li class="done"><span class="box">✓</span><span><span class="chip" style="--c:#0969da">FastAPI</span>Shared HTTP and LLM clients created once in the lifespan</span></li>
-<li class="done"><span class="box">✓</span><span><span class="chip" style="--c:#cf222e">Validation &amp; security</span>Request models with cross-field date rules; unknown fields rejected</span></li>
-<li class="done"><span class="box">✓</span><span><span class="chip" style="--c:#cf222e">Validation &amp; security</span>Password hashing, JWT login, two roles: analysts see any customer, customers only themselves</span></li>
-<li class="done"><span class="box">✓</span><span><span class="chip" style="--c:#cf222e">Validation &amp; security</span>Login lockout, rate limit of 10 requests a minute, 10 KB body limit</span></li>
-<li class="done"><span class="box">✓</span><span><span class="chip" style="--c:#cf222e">Validation &amp; security</span>Free text sanitised, PII masked, a prompt injection hidden in a merchant name caught</span></li>
-<li class="done"><span class="box">✓</span><span><span class="chip" style="--c:#8250df">Microservices</span>A data service that owns a read-only database; the API calls it with a service key</span></li>
-<li class="done"><span class="box">✓</span><span><span class="chip" style="--c:#8250df">Microservices</span>Timeouts, request IDs passed along, two calls at once, failures mapped to 502 / 503</span></li>
-<li class="done"><span class="box">✓</span><span><span class="chip" style="--c:#1a7f37">LLM calls</span>Facts computed in Python and sent inside tags; JSON output validated with Pydantic</span></li>
-<li class="done"><span class="box">✓</span><span><span class="chip" style="--c:#1a7f37">LLM calls</span>Guardrails: every number must come from the facts, direction check, no advice, no PII</span></li>
-<li class="done"><span class="box">✓</span><span><span class="chip" style="--c:#1a7f37">LLM calls</span>Repair loop and a reviewer call (an LLM checking an LLM)</span></li>
-<li class="done"><span class="box">✓</span><span><span class="chip" style="--c:#1a7f37">LLM calls</span>Prompts v1 → v2 → v3 measured on an eval set: correct story found 6/18 → 18/18</span></li>
-<li class="done"><span class="box">✓</span><span><span class="chip" style="--c:#9a6700">MCP</span>Two MCP tools over HTTP, bearer-token auth with scopes</span></li>
-<li class="done"><span class="box">✓</span><span><span class="chip" style="--c:#9a6700">MCP</span>The user&#x27;s token forwarded to the API, so a customer still can&#x27;t read someone else&#x27;s data</span></li>
-</ul>
-<h3>Not in the app yet</h3><ul>
-<li class="todo"><span class="box"></span><span><span class="chip" style="--c:#0969da">FastAPI</span>Unit tests with a fake LLM</span></li>
-<li class="todo"><span class="box"></span><span><span class="chip" style="--c:#8250df">Microservices</span>Docker and settings from the environment</span></li>
-<li class="todo"><span class="box"></span><span><span class="chip" style="--c:#1a7f37">LLM calls</span>Fine-tuning (needs data)</span></li>
-</ul>
-</div></section>
 <div class="grid">
 <section class="card" style="--accent:#0969da">
 <h2>1. FastAPI</h2>
@@ -254,5 +243,41 @@
 </ul>
 </div></section>
 </div>
+<section class="capstone-app">
+<h2>Capstone: banking use case</h2>
+<p class="desc">One working app that uses all five tracks: a bank customer&#x27;s transactions → numbers worked out in Python → insights written by an LLM, checked, and offered as an API and as MCP tools.</p>
+<svg viewBox="0 0 1100 420" class="diagram" role="img" aria-label="How the parts of the banking app connect">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8c959f"/></marker></defs>
+<rect x="10" y="20" width="170" height="100" rx="10" fill="white" stroke="#57606a" stroke-width="2"/><text x="95.0" y="48" class="t" fill="#57606a">Analyst / web app</text><text x="95.0" y="70" class="s">HTTP + JSON</text>
+<rect x="10" y="200" width="170" height="100" rx="10" fill="white" stroke="#57606a" stroke-width="2"/><text x="95.0" y="228" class="t" fill="#57606a">AI assistant</text><text x="95.0" y="250" class="s">MCP client</text><text x="95.0" y="268" class="s">mcp_client.py</text>
+<rect x="270" y="20" width="220" height="100" rx="10" fill="white" stroke="#0969da" stroke-width="2"/><text x="380.0" y="48" class="t" fill="#0969da">api.py  :8300</text><text x="380.0" y="70" class="s">login, validation, roles,</text><text x="380.0" y="88" class="s">rate limits, error shape</text><text x="380.0" y="106" class="s">uses security.py</text>
+<rect x="270" y="200" width="220" height="100" rx="10" fill="white" stroke="#9a6700" stroke-width="2"/><text x="380.0" y="228" class="t" fill="#9a6700">mcp_server.py  :8303</text><text x="380.0" y="250" class="s">2 tools, bearer token,</text><text x="380.0" y="268" class="s">scopes</text>
+<rect x="580" y="20" width="220" height="100" rx="10" fill="white" stroke="#8250df" stroke-width="2"/><text x="690.0" y="48" class="t" fill="#8250df">data_service.py  :8301</text><text x="690.0" y="70" class="s">owns the data,</text><text x="690.0" y="88" class="s">service key required</text>
+<rect x="580" y="200" width="220" height="100" rx="10" fill="white" stroke="#1a7f37" stroke-width="2"/><text x="690.0" y="228" class="t" fill="#1a7f37">insights.py + llm.py</text><text x="690.0" y="250" class="s">facts → prompt → LLM,</text><text x="690.0" y="268" class="s">guardrails, repair, review</text>
+<rect x="580" y="330" width="220" height="80" rx="10" fill="white" stroke="#1a7f37" stroke-width="2" stroke-dasharray="6 4"/><text x="690.0" y="358" class="t" fill="#1a7f37">eval_insights.py</text><text x="690.0" y="380" class="s">prompt v1 vs v2 vs v3</text>
+<rect x="890" y="20" width="200" height="100" rx="10" fill="white" stroke="#57606a" stroke-width="2"/><text x="990.0" y="48" class="t" fill="#57606a">bank.db (SQLite)</text><text x="990.0" y="70" class="s">read-only</text><text x="990.0" y="88" class="s">built by seed_db.py</text>
+<rect x="890" y="200" width="200" height="100" rx="10" fill="white" stroke="#57606a" stroke-width="2"/><text x="990.0" y="228" class="t" fill="#57606a">LLM</text><text x="990.0" y="250" class="s">Ollama, gemma2:9b</text><text x="990.0" y="268" class="s">OpenAI-compatible API</text>
+<line x1="180" y1="70" x2="270" y2="70" stroke="#8c959f" stroke-width="1.6" marker-end="url(#ah)"/><text x="225.0" y="62.0" class="l" text-anchor="middle">Bearer JWT</text>
+<line x1="180" y1="250" x2="270" y2="250" stroke="#8c959f" stroke-width="1.6" marker-end="url(#ah)"/><text x="225.0" y="242.0" class="l" text-anchor="middle">Bearer token</text>
+<line x1="380" y1="200" x2="380" y2="120" stroke="#8c959f" stroke-width="1.6" marker-end="url(#ah)"/><text x="390" y="165" class="l" text-anchor="start">calls as the user</text>
+<line x1="490" y1="70" x2="580" y2="70" stroke="#8c959f" stroke-width="1.6" marker-end="url(#ah)"/><text x="535.0" y="62.0" class="l" text-anchor="middle">service key</text>
+<line x1="800" y1="70" x2="890" y2="70" stroke="#8c959f" stroke-width="1.6" marker-end="url(#ah)"/><text x="845.0" y="62.0" class="l" text-anchor="middle">SQL</text>
+<line x1="490" y1="110" x2="580" y2="225" stroke="#8c959f" stroke-width="1.6" marker-end="url(#ah)"/><text x="548" y="160" class="l" text-anchor="start">facts</text>
+<line x1="800" y1="250" x2="890" y2="250" stroke="#8c959f" stroke-width="1.6" marker-end="url(#ah)"/><text x="845.0" y="242.0" class="l" text-anchor="middle">POST /chat/…</text>
+<line x1="690" y1="330" x2="690" y2="300" stroke="#8c959f" stroke-width="1.6" marker-end="url(#ah)" stroke-dasharray="5 4"/><text x="700" y="322" class="l" text-anchor="start">tests</text>
+</svg>
+<div class="comps">
+<div class="comp" style="--accent:#0969da"><div class="comp-head"><code class="file">api.py</code><span class="port">:8300</span></div><div class="chips"><span class="chip" style="--c:#0969da">FastAPI</span><span class="chip" style="--c:#cf222e">Validation &amp; security</span><span class="chip" style="--c:#8250df">Microservices</span></div><p class="comp-desc">The public API that people and apps call.</p><ul><li>Login issues a JWT; two roles: analysts see any customer, customers only themselves</li><li>Request models with cross-field date rules; unknown fields rejected</li><li>Rate limit, login lockout, 10 KB body limit, one error shape with a request ID</li><li>Calls the data service (two calls at once) and maps failures to 502 / 503</li></ul></div>
+<div class="comp" style="--accent:#8250df"><div class="comp-head"><code class="file">data_service.py</code><span class="port">:8301</span></div><div class="chips"><span class="chip" style="--c:#8250df">Microservices</span><span class="chip" style="--c:#cf222e">Validation &amp; security</span></div><p class="comp-desc">The only service that touches the database.</p><ul><li>Owns a read-only database; others go through its API</li><li>Accepts calls only with the service key, checked in constant time</li><li>Parameterised SQL; returns only the fields callers need</li></ul></div>
+<div class="comp" style="--accent:#cf222e"><div class="comp-head"><code class="file">security.py</code></div><div class="chips"><span class="chip" style="--c:#cf222e">Validation &amp; security</span></div><p class="comp-desc">Shared security helpers.</p><ul><li>Password hashing, issuing and checking JWTs</li><li>Cleaning free text, spotting prompt injection</li><li>Masking PII before logging or sending to the LLM</li></ul></div>
+<div class="comp" style="--accent:#1a7f37"><div class="comp-head"><code class="file">insights.py</code></div><div class="chips"><span class="chip" style="--c:#1a7f37">LLM calls</span></div><p class="comp-desc">The logic, with no web code.</p><ul><li>Facts computed in Python: totals, trends, one-offs, new merchants, missing salary</li><li>Prompts v1 / v2 / v3, with the data fenced inside tags</li><li>Guardrails: every number must come from the facts, direction check, no advice, no PII</li></ul></div>
+<div class="comp" style="--accent:#1a7f37"><div class="comp-head"><code class="file">llm.py</code></div><div class="chips"><span class="chip" style="--c:#1a7f37">LLM calls</span></div><p class="comp-desc">One LLM call is one HTTP POST.</p><ul><li>OpenAI-compatible <code>/chat/completions</code>, any model behind it</li><li>JSON schema output, validated with Pydantic</li><li>Repair loop: errors sent back to the model; a second call reviews the answer</li></ul></div>
+<div class="comp" style="--accent:#9a6700"><div class="comp-head"><code class="file">mcp_server.py</code><span class="port">:8303</span></div><div class="chips"><span class="chip" style="--c:#9a6700">MCP</span></div><p class="comp-desc">The API offered to AI assistants as tools.</p><ul><li>Two tools: customer summary and customer insights</li><li>Bearer-token check and required scopes on every request</li><li>Passes the user&#x27;s token on to the API, so its permission rules still apply</li></ul></div>
+<div class="comp" style="--accent:#9a6700"><div class="comp-head"><code class="file">mcp_client.py</code></div><div class="chips"><span class="chip" style="--c:#9a6700">MCP</span></div><p class="comp-desc">What an AI app does.</p><ul><li>Connects with a token, lists the tools, calls them</li><li>Shows the 401 without a token and the 403 for someone else&#x27;s data</li></ul></div>
+<div class="comp" style="--accent:#1a7f37"><div class="comp-head"><code class="file">eval_insights.py</code></div><div class="chips"><span class="chip" style="--c:#1a7f37">LLM calls</span></div><p class="comp-desc">Testing the LLM&#x27;s answers.</p><ul><li>6 customers × 3 runs, each prompt version scored</li><li>Correct story found: v1 6/18 → v3 with fixed facts 18/18</li></ul></div>
+<div class="comp" style="--accent:#57606a"><div class="comp-head"><code class="file">seed_db.py</code></div><div class="chips"></div><p class="comp-desc">The test data.</p><ul><li>6 customers, 6 months, 771 transactions</li><li>Each customer has a planted story; one has a prompt injection hidden in a merchant name</li></ul></div>
+</div>
+<p class="missing"><strong>Not in the app yet:</strong> Unit tests with a fake LLM · Docker and settings from the environment · Fine-tuning (needs data)</p>
+</section>
 </body>
 </html>
