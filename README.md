@@ -23,7 +23,7 @@ Live page: https://vvanurag.github.io/fastapi-learning/
 
 ## 3. Designing JSON payloads
 - [x] A payload is a contract: write it as Pydantic models, with separate request and response models
-- [x] Nested objects for related fields (e.g. `period: {start, end}`); `snake_case` names, ISO 8601 dates, UTC timestamps
+- [x] Consistent naming and standard formats: `snake_case`, ISO 8601 dates, UTC timestamps
 - [x] Limits on every field and list, fixed choices with `Literal`, unknown fields rejected
 - [x] Sensible defaults; required fields kept to the minimum
 - [x] Response envelope `{"data": ..., "meta": ...}` with a request ID

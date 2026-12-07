@@ -46,7 +46,7 @@
 <h2>3. Designing JSON payloads</h2>
 <ul class="tasks">
 <li class="done"><span class="box">✓</span><span>A payload is a contract: write it as Pydantic models, with separate request and response models</span></li>
-<li class="done"><span class="box">✓</span><span>Nested objects for related fields (e.g. <code>period: {start, end}</code>); <code>snake_case</code> names, ISO 8601 dates, UTC timestamps</span></li>
+<li class="done"><span class="box">✓</span><span>Consistent naming and standard formats: <code>snake_case</code>, ISO 8601 dates, UTC timestamps</span></li>
 <li class="done"><span class="box">✓</span><span>Limits on every field and list, fixed choices with <code>Literal</code>, unknown fields rejected</span></li>
 <li class="done"><span class="box">✓</span><span>Sensible defaults; required fields kept to the minimum</span></li>
 <li class="done"><span class="box">✓</span><span>Response envelope <code>{&quot;data&quot;: ..., &quot;meta&quot;: ...}</code> with a request ID</span></li>
