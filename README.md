@@ -18,6 +18,8 @@ Live page: https://vvanurag.github.io/fastapi-learning/
 - [x] Validation: `Field`, constraints, custom validators, `extra="forbid"`
 - [x] Automatic docs: Swagger at `/docs`, `/openapi.json`
 - [ ] Tags, summaries and `responses={...}` so the docs are complete
+- [ ] Streaming responses (`StreamingResponse`, server-sent events)
+- [ ] WebSockets (basic awareness)
 
 ## 3. Designing JSON payloads
 - [x] A payload is a contract: write it as Pydantic models, with separate request and response models
@@ -33,19 +35,34 @@ Live page: https://vvanurag.github.io/fastapi-learning/
 - [ ] Idempotency keys, so a retried POST doesn't create the same thing twice
 - [ ] Bulk payloads: a list of items in, a result per item out
 
-## 4. Structuring a real app
+## 4. Building microservices
+- [x] What a microservice is: one job, its own data, talks to others over HTTP
+- [x] How a service takes input: path, query, headers, body
+- [x] One request step by step: server → middleware → validation → dependencies → handler → response
+- [x] Each service owns its own database; other services go through its API
+- [x] Calling another service with `httpx.AsyncClient`: timeouts, service key, request ID passed along
+- [x] Mapping downstream failures to 404 / 502 / 503
+- [x] Concurrent calls with `asyncio.gather`
+- [x] Health checks (readiness checks still to do)
+- [x] Stateless services, so several copies can run side by side
+- [ ] Settings from environment variables (`pydantic-settings`), with no secrets in code
+- [ ] Retries with backoff (e.g. `tenacity`)
+- [ ] Long-running work: the job pattern, `BackgroundTasks`, and when to use a real queue (Celery, RQ)
+- [ ] Message queues between services (Kafka, RabbitMQ: awareness)
+- [ ] Docker: a Dockerfile per service, docker-compose to run several together
+
+## 5. Structuring a real app
 - [ ] `APIRouter`: splitting routes into files
 - [x] Dependency injection with `Depends`
-- [ ] Settings from environment variables (`pydantic-settings`), with no secrets in code
 - [x] Lifespan: startup and shutdown, shared clients
 - [ ] Project layout: `routers/`, `models/`, `services/`, `core/config.py`
 
-## 5. Errors and middleware
+## 6. Errors and middleware
 - [x] `HTTPException`, custom exception handlers, one consistent error shape
 - [x] Middleware: request IDs, body size limits, timing
 - [ ] CORS
 
-## 6. Security
+## 7. Security
 
 ### Authentication (who are you?)
 - [x] Password hashing; never storing plain passwords
@@ -66,19 +83,11 @@ Live page: https://vvanurag.github.io/fastapi-learning/
 - [x] Rate limiting, input sanitisation, prompt injection
 - [ ] HTTPS in production
 
-## 7. Data
+## 8. Data
 - [x] Raw SQL with parameters, never string formatting
 - [ ] An ORM: SQLAlchemy (or SQLModel), with sessions handed out through `Depends`
 - [ ] Database migrations with Alembic
 - [ ] Async database drivers (asyncpg for Postgres)
-
-## 8. Talking to other services
-- [x] `httpx.AsyncClient`, timeouts, error mapping
-- [x] Concurrent calls with `asyncio.gather`
-- [ ] Retries with backoff (e.g. `tenacity`)
-- [ ] Background tasks (`BackgroundTasks`), and when to use a real queue (Celery, RQ)
-- [ ] Streaming responses (`StreamingResponse`, server-sent events)
-- [ ] WebSockets (basic awareness)
 
 ## 9. Testing
 - [ ] `pytest` + FastAPI's `TestClient` (or `httpx.AsyncClient` for async tests)
@@ -88,8 +97,6 @@ Live page: https://vvanurag.github.io/fastapi-learning/
 
 ## 10. Production
 - [x] Logging with request IDs (structured logging still to do)
-- [x] Health checks (readiness checks still to do)
-- [ ] Docker: a Dockerfile for a service, docker-compose for several services
 - [ ] Running with multiple workers (`uvicorn --workers`, or gunicorn)
 - [ ] Pinned dependencies (`requirements.txt` with versions, or `uv` / Poetry)
 - [ ] Basic CI: run the tests on every push

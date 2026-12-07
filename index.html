@@ -22,7 +22,7 @@
 </head>
 <body>
 <h1>FastAPI learning path</h1>
-<div class="progress"><div class="bar" style="width:54%"></div></div><p class="count">36 of 67 topics covered (54%)</p>
+<div class="progress"><div class="bar" style="width:57%"></div></div><p class="count">42 of 74 topics covered (57%)</p>
 <p>Topics to learn as a software developer working with FastAPI, in learning order.</p>
 <p>Ticked items are ones I have covered with hands-on code.</p>
 <h2>1. Foundations</h2>
@@ -40,6 +40,8 @@
 <li class="done"><span class="box">✓</span><span>Validation: <code>Field</code>, constraints, custom validators, <code>extra=&quot;forbid&quot;</code></span></li>
 <li class="done"><span class="box">✓</span><span>Automatic docs: Swagger at <code>/docs</code>, <code>/openapi.json</code></span></li>
 <li class="todo"><span class="box"></span><span>Tags, summaries and <code>responses={...}</code> so the docs are complete</span></li>
+<li class="todo"><span class="box"></span><span>Streaming responses (<code>StreamingResponse</code>, server-sent events)</span></li>
+<li class="todo"><span class="box"></span><span>WebSockets (basic awareness)</span></li>
 </ul>
 <h2>3. Designing JSON payloads</h2>
 <ul class="tasks">
@@ -56,21 +58,37 @@
 <li class="todo"><span class="box"></span><span>Idempotency keys, so a retried POST doesn&#x27;t create the same thing twice</span></li>
 <li class="todo"><span class="box"></span><span>Bulk payloads: a list of items in, a result per item out</span></li>
 </ul>
-<h2>4. Structuring a real app</h2>
+<h2>4. Building microservices</h2>
+<ul class="tasks">
+<li class="done"><span class="box">✓</span><span>What a microservice is: one job, its own data, talks to others over HTTP</span></li>
+<li class="done"><span class="box">✓</span><span>How a service takes input: path, query, headers, body</span></li>
+<li class="done"><span class="box">✓</span><span>One request step by step: server → middleware → validation → dependencies → handler → response</span></li>
+<li class="done"><span class="box">✓</span><span>Each service owns its own database; other services go through its API</span></li>
+<li class="done"><span class="box">✓</span><span>Calling another service with <code>httpx.AsyncClient</code>: timeouts, service key, request ID passed along</span></li>
+<li class="done"><span class="box">✓</span><span>Mapping downstream failures to 404 / 502 / 503</span></li>
+<li class="done"><span class="box">✓</span><span>Concurrent calls with <code>asyncio.gather</code></span></li>
+<li class="done"><span class="box">✓</span><span>Health checks (readiness checks still to do)</span></li>
+<li class="done"><span class="box">✓</span><span>Stateless services, so several copies can run side by side</span></li>
+<li class="todo"><span class="box"></span><span>Settings from environment variables (<code>pydantic-settings</code>), with no secrets in code</span></li>
+<li class="todo"><span class="box"></span><span>Retries with backoff (e.g. <code>tenacity</code>)</span></li>
+<li class="todo"><span class="box"></span><span>Long-running work: the job pattern, <code>BackgroundTasks</code>, and when to use a real queue (Celery, RQ)</span></li>
+<li class="todo"><span class="box"></span><span>Message queues between services (Kafka, RabbitMQ: awareness)</span></li>
+<li class="todo"><span class="box"></span><span>Docker: a Dockerfile per service, docker-compose to run several together</span></li>
+</ul>
+<h2>5. Structuring a real app</h2>
 <ul class="tasks">
 <li class="todo"><span class="box"></span><span><code>APIRouter</code>: splitting routes into files</span></li>
 <li class="done"><span class="box">✓</span><span>Dependency injection with <code>Depends</code></span></li>
-<li class="todo"><span class="box"></span><span>Settings from environment variables (<code>pydantic-settings</code>), with no secrets in code</span></li>
 <li class="done"><span class="box">✓</span><span>Lifespan: startup and shutdown, shared clients</span></li>
 <li class="todo"><span class="box"></span><span>Project layout: <code>routers/</code>, <code>models/</code>, <code>services/</code>, <code>core/config.py</code></span></li>
 </ul>
-<h2>5. Errors and middleware</h2>
+<h2>6. Errors and middleware</h2>
 <ul class="tasks">
 <li class="done"><span class="box">✓</span><span><code>HTTPException</code>, custom exception handlers, one consistent error shape</span></li>
 <li class="done"><span class="box">✓</span><span>Middleware: request IDs, body size limits, timing</span></li>
 <li class="todo"><span class="box"></span><span>CORS</span></li>
 </ul>
-<h2>6. Security</h2>
+<h2>7. Security</h2>
 <h3>Authentication (who are you?)</h3>
 <ul class="tasks">
 <li class="done"><span class="box">✓</span><span>Password hashing; never storing plain passwords</span></li>
@@ -93,21 +111,12 @@
 <li class="done"><span class="box">✓</span><span>Rate limiting, input sanitisation, prompt injection</span></li>
 <li class="todo"><span class="box"></span><span>HTTPS in production</span></li>
 </ul>
-<h2>7. Data</h2>
+<h2>8. Data</h2>
 <ul class="tasks">
 <li class="done"><span class="box">✓</span><span>Raw SQL with parameters, never string formatting</span></li>
 <li class="todo"><span class="box"></span><span>An ORM: SQLAlchemy (or SQLModel), with sessions handed out through <code>Depends</code></span></li>
 <li class="todo"><span class="box"></span><span>Database migrations with Alembic</span></li>
 <li class="todo"><span class="box"></span><span>Async database drivers (asyncpg for Postgres)</span></li>
-</ul>
-<h2>8. Talking to other services</h2>
-<ul class="tasks">
-<li class="done"><span class="box">✓</span><span><code>httpx.AsyncClient</code>, timeouts, error mapping</span></li>
-<li class="done"><span class="box">✓</span><span>Concurrent calls with <code>asyncio.gather</code></span></li>
-<li class="todo"><span class="box"></span><span>Retries with backoff (e.g. <code>tenacity</code>)</span></li>
-<li class="todo"><span class="box"></span><span>Background tasks (<code>BackgroundTasks</code>), and when to use a real queue (Celery, RQ)</span></li>
-<li class="todo"><span class="box"></span><span>Streaming responses (<code>StreamingResponse</code>, server-sent events)</span></li>
-<li class="todo"><span class="box"></span><span>WebSockets (basic awareness)</span></li>
 </ul>
 <h2>9. Testing</h2>
 <ul class="tasks">
@@ -119,8 +128,6 @@
 <h2>10. Production</h2>
 <ul class="tasks">
 <li class="done"><span class="box">✓</span><span>Logging with request IDs (structured logging still to do)</span></li>
-<li class="done"><span class="box">✓</span><span>Health checks (readiness checks still to do)</span></li>
-<li class="todo"><span class="box"></span><span>Docker: a Dockerfile for a service, docker-compose for several services</span></li>
 <li class="todo"><span class="box"></span><span>Running with multiple workers (<code>uvicorn --workers</code>, or gunicorn)</span></li>
 <li class="todo"><span class="box"></span><span>Pinned dependencies (<code>requirements.txt</code> with versions, or <code>uv</code> / Poetry)</span></li>
 <li class="todo"><span class="box"></span><span>Basic CI: run the tests on every push</span></li>
