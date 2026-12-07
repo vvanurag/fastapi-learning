@@ -1,4 +1,4 @@
-"""Turn tracks.md into tracks.html: one card per track, the capstone across the bottom.
+"""Turn tracks.md into index.html (the front page): the capstone across the top, the five tracks side by side.
 
 Edit tracks.md, then run:  python3 build_tracks.py
 
@@ -84,10 +84,10 @@ def card(t):
     return "\n".join(out), done, len(items)
 
 
-cards, total_done, total = [], 0, 0
+cards, capstone_cards, total_done, total = [], [], 0, 0
 for t in tracks:
     html_card, d, n = card(t)
-    cards.append(html_card)
+    (capstone_cards if t["key"] == "Capstone" else cards).append(html_card)
     if t["key"] != "Capstone":
         total_done += d
         total += n
@@ -100,15 +100,17 @@ page = f"""<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <style>
-  body {{ font-family: -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 1240px; margin: 40px auto; padding: 0 20px; color: #1f2328; line-height: 1.5; background: #f6f8fa; }}
+  body {{ font-family: -apple-system, "Segoe UI", Roboto, sans-serif; margin: 32px auto; padding: 0 24px; color: #1f2328; line-height: 1.5; background: #f6f8fa; }}
   header {{ max-width: 760px; }}
   h1 {{ margin-bottom: 4px; }}
   header p {{ color: #57606a; margin: 4px 0; }}
   header a {{ color: #0969da; }}
   .overall {{ height: 10px; background: #eaeef2; border-radius: 5px; overflow: hidden; margin-top: 16px; }}
   .overall div {{ height: 100%; background: #1f883d; }}
-  .grid {{ columns: 3 360px; column-gap: 20px; margin-top: 28px; }}
-  .card {{ break-inside: avoid; background: white; border: 1px solid #d0d7de; border-top: 4px solid var(--accent); border-radius: 8px; padding: 16px 18px; margin-bottom: 20px; }}
+  .grid {{ display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; align-items: start; margin-top: 16px; }}
+  @media (max-width: 1100px) {{ .grid {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }} }}
+  @media (max-width: 640px) {{ .grid {{ grid-template-columns: 1fr; }} }}
+  .card {{ break-inside: avoid; background: white; border: 1px solid #d0d7de; border-top: 4px solid var(--accent); border-radius: 8px; padding: 16px 18px; margin-bottom: 0; }}
   .card h2 {{ margin: 0; font-size: 1.15rem; color: var(--accent); }}
   .desc {{ margin: 4px 0 0; font-size: 0.88rem; color: #57606a; }}
   .progress {{ height: 6px; background: #eaeef2; border-radius: 3px; overflow: hidden; margin-top: 12px; }}
@@ -120,9 +122,9 @@ page = f"""<!DOCTYPE html>
   li.todo {{ color: #57606a; }}
   .box {{ flex: none; width: 15px; height: 15px; border: 1.5px solid #8c959f; border-radius: 3px; font-size: 11px; line-height: 15px; text-align: center; margin-top: 3px; }}
   li.done .box {{ background: #1f883d; border-color: #1f883d; color: white; }}
-  code {{ background: #f3f4f6; padding: 0 4px; border-radius: 4px; font-size: 0.88em; white-space: nowrap; }}
-  .capstone {{ column-span: all; }}
-  .capstone .body {{ columns: 2 420px; column-gap: 28px; }}
+  code {{ background: #f3f4f6; padding: 0 4px; border-radius: 4px; font-size: 0.88em; overflow-wrap: anywhere; }}
+  .capstone {{ margin-top: 24px; }}
+  .capstone .body {{ columns: 3 340px; column-gap: 28px; }}
   .capstone h3 {{ break-after: avoid; }}
   .capstone li {{ break-inside: avoid; }}
   .chip {{ display: inline-block; font-size: 0.72rem; font-weight: 600; color: var(--c); border: 1px solid var(--c); border-radius: 10px; padding: 0 7px; margin-right: 6px; white-space: nowrap; }}
@@ -133,13 +135,14 @@ page = f"""<!DOCTYPE html>
 <h1>{html.escape(title)}</h1>
 {"".join(f"<p>{inline(p)}</p>" for p in intro)}
 <div class="overall"><div style="width:{pct}%"></div></div>
-<p>{total_done} of {total} topics covered across the five tracks ({pct}%) · <a href="./">see it as one list</a></p>
+<p>{total_done} of {total} topics covered across the five tracks ({pct}%) · <a href="list.html">see it as one list</a></p>
 </header>
+{chr(10).join(capstone_cards)}
 <div class="grid">
 {chr(10).join(cards)}
 </div>
 </body>
 </html>
 """
-(HERE / "tracks.html").write_text(page)
-print(f"tracks.html written: {total_done}/{total} covered across the five tracks")
+(HERE / "index.html").write_text(page)
+print(f"index.html written: {total_done}/{total} covered across the five tracks")

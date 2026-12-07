@@ -1,4 +1,4 @@
-"""Turn README.md into index.html (the GitHub Pages page).
+"""Turn README.md into list.html (the single-list version of the page).
 
 Edit README.md, then run:  python3 build.py
 """
@@ -48,7 +48,7 @@ if open_list:
 
 pct = round(100 * done / total)
 progress = f'<div class="progress"><div class="bar" style="width:{pct}%"></div></div><p class="count">{done} of {total} topics covered ({pct}%)</p>'
-body.insert(1, progress)
+body.insert(1, progress + '<p class="count"><a href="./">see it as six tracks</a></p>')
 
 page = f"""<!DOCTYPE html>
 <html lang="en">
@@ -77,5 +77,5 @@ page = f"""<!DOCTYPE html>
 </body>
 </html>
 """
-(HERE / "index.html").write_text(page)
-print(f"index.html written: {done}/{total} covered")
+(HERE / "list.html").write_text(page)
+print(f"list.html written: {done}/{total} covered")

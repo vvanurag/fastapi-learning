@@ -1,4 +1,4 @@
-# Python, FastAPI and AI services: six tracks
+# Python, FastAPI and AI services: learning path
 
 The same learning path, split into five parallel tracks, plus one working app that ties them together.
 Ticked = covered with hands-on code.
@@ -169,7 +169,7 @@ Offering tools to AI apps with the Model Context Protocol, and securing them.
 - [ ] MCP Inspector for testing a server by hand
 - [ ] Resources and prompts (the other two MCP features besides tools)
 
-## 6. Capstone: banking use case
+## Capstone: banking use case
 One working app: a bank customer's transactions → numbers worked out in Python → insights written by an LLM, checked, and offered as an API and as MCP tools. Each line shows which track it exercises.
 
 ### In the app

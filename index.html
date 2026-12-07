@@ -3,63 +3,181 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FastAPI learning path</title>
+<title>Python, FastAPI and AI services: learning path</title>
 <style>
-  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; color: #1f2328; line-height: 1.55; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; margin: 32px auto; padding: 0 24px; color: #1f2328; line-height: 1.5; background: #f6f8fa; }
+  header { max-width: 760px; }
   h1 { margin-bottom: 4px; }
-  h2 { margin-top: 32px; padding-bottom: 4px; border-bottom: 1px solid #d0d7de; font-size: 1.2rem; }
-  h3 { margin: 18px 0 4px; font-size: 1rem; color: #57606a; }
-  code { background: #f3f4f6; padding: 1px 5px; border-radius: 4px; font-size: 0.9em; white-space: nowrap; }
-  ul.tasks { list-style: none; padding: 0; }
-  ul.tasks li { display: flex; gap: 10px; padding: 4px 0; }
-  .box { flex: none; width: 18px; height: 18px; border: 1.5px solid #8c959f; border-radius: 4px; font-size: 13px; line-height: 18px; text-align: center; margin-top: 3px; }
-  li.done .box { background: #1f883d; border-color: #1f883d; color: white; }
+  header p { color: #57606a; margin: 4px 0; }
+  header a { color: #0969da; }
+  .overall { height: 10px; background: #eaeef2; border-radius: 5px; overflow: hidden; margin-top: 16px; }
+  .overall div { height: 100%; background: #1f883d; }
+  .grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; align-items: start; margin-top: 16px; }
+  @media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+  .card { break-inside: avoid; background: white; border: 1px solid #d0d7de; border-top: 4px solid var(--accent); border-radius: 8px; padding: 16px 18px; margin-bottom: 0; }
+  .card h2 { margin: 0; font-size: 1.15rem; color: var(--accent); }
+  .desc { margin: 4px 0 0; font-size: 0.88rem; color: #57606a; }
+  .progress { height: 6px; background: #eaeef2; border-radius: 3px; overflow: hidden; margin-top: 12px; }
+  .bar { height: 100%; background: var(--accent); }
+  .count { font-size: 0.8rem; color: #57606a; margin: 4px 0 0; }
+  h3 { margin: 14px 0 2px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: #57606a; }
+  ul { list-style: none; padding: 0; margin: 4px 0; }
+  li { display: flex; gap: 8px; padding: 3px 0; font-size: 0.9rem; }
   li.todo { color: #57606a; }
-  .progress { height: 10px; background: #eaeef2; border-radius: 5px; overflow: hidden; margin-top: 16px; }
-  .bar { height: 100%; background: #1f883d; }
-  .count { font-size: 0.9rem; color: #57606a; margin-top: 6px; }
+  .box { flex: none; width: 15px; height: 15px; border: 1.5px solid #8c959f; border-radius: 3px; font-size: 11px; line-height: 15px; text-align: center; margin-top: 3px; }
+  li.done .box { background: #1f883d; border-color: #1f883d; color: white; }
+  code { background: #f3f4f6; padding: 0 4px; border-radius: 4px; font-size: 0.88em; overflow-wrap: anywhere; }
+  .capstone { margin-top: 24px; }
+  .capstone .body { columns: 3 340px; column-gap: 28px; }
+  .capstone h3 { break-after: avoid; }
+  .capstone li { break-inside: avoid; }
+  .chip { display: inline-block; font-size: 0.72rem; font-weight: 600; color: var(--c); border: 1px solid var(--c); border-radius: 10px; padding: 0 7px; margin-right: 6px; white-space: nowrap; }
 </style>
 </head>
 <body>
-<h1>FastAPI learning path</h1>
-<div class="progress"><div class="bar" style="width:57%"></div></div><p class="count">42 of 74 topics covered (57%)</p>
-<p>Topics to learn as a software developer working with FastAPI, in learning order.</p>
-<p>Ticked items are ones I have covered with hands-on code.</p>
-<h2>1. Foundations</h2>
-<ul class="tasks">
+<header>
+<h1>Python, FastAPI and AI services: learning path</h1>
+<p>The same learning path, split into five parallel tracks, plus one working app that ties them together.</p><p>Ticked = covered with hands-on code.</p>
+<div class="overall"><div style="width:62%"></div></div>
+<p>72 of 117 topics covered across the five tracks (62%) · <a href="list.html">see it as one list</a></p>
+</header>
+<section class="card capstone" style="--accent:#bc4c00">
+<h2>Capstone: banking use case</h2>
+<p class="desc">One working app: a bank customer&#x27;s transactions → numbers worked out in Python → insights written by an LLM, checked, and offered as an API and as MCP tools. Each line shows which track it exercises.</p>
+<div class="body">
+<h3>In the app</h3><ul>
+<li class="done"><span class="box">✓</span><span><span class="chip" style="--c:#0969da">FastAPI</span>Public API: login, customer summary and insights endpoints, with Swagger docs</span></li>
+<li class="done"><span class="box">✓</span><span><span class="chip" style="--c:#0969da">FastAPI</span>One error shape with a request ID; middleware for request IDs and body size</span></li>
+<li class="done"><span class="box">✓</span><span><span class="chip" style="--c:#0969da">FastAPI</span>Shared HTTP and LLM clients created once in the lifespan</span></li>
+<li class="done"><span class="box">✓</span><span><span class="chip" style="--c:#cf222e">Validation &amp; security</span>Request models with cross-field date rules; unknown fields rejected</span></li>
+<li class="done"><span class="box">✓</span><span><span class="chip" style="--c:#cf222e">Validation &amp; security</span>Password hashing, JWT login, two roles: analysts see any customer, customers only themselves</span></li>
+<li class="done"><span class="box">✓</span><span><span class="chip" style="--c:#cf222e">Validation &amp; security</span>Login lockout, rate limit of 10 requests a minute, 10 KB body limit</span></li>
+<li class="done"><span class="box">✓</span><span><span class="chip" style="--c:#cf222e">Validation &amp; security</span>Free text sanitised, PII masked, a prompt injection hidden in a merchant name caught</span></li>
+<li class="done"><span class="box">✓</span><span><span class="chip" style="--c:#8250df">Microservices</span>A data service that owns a read-only database; the API calls it with a service key</span></li>
+<li class="done"><span class="box">✓</span><span><span class="chip" style="--c:#8250df">Microservices</span>Timeouts, request IDs passed along, two calls at once, failures mapped to 502 / 503</span></li>
+<li class="done"><span class="box">✓</span><span><span class="chip" style="--c:#1a7f37">LLM calls</span>Facts computed in Python and sent inside tags; JSON output validated with Pydantic</span></li>
+<li class="done"><span class="box">✓</span><span><span class="chip" style="--c:#1a7f37">LLM calls</span>Guardrails: every number must come from the facts, direction check, no advice, no PII</span></li>
+<li class="done"><span class="box">✓</span><span><span class="chip" style="--c:#1a7f37">LLM calls</span>Repair loop and a reviewer call (an LLM checking an LLM)</span></li>
+<li class="done"><span class="box">✓</span><span><span class="chip" style="--c:#1a7f37">LLM calls</span>Prompts v1 → v2 → v3 measured on an eval set: correct story found 6/18 → 18/18</span></li>
+<li class="done"><span class="box">✓</span><span><span class="chip" style="--c:#9a6700">MCP</span>Two MCP tools over HTTP, bearer-token auth with scopes</span></li>
+<li class="done"><span class="box">✓</span><span><span class="chip" style="--c:#9a6700">MCP</span>The user&#x27;s token forwarded to the API, so a customer still can&#x27;t read someone else&#x27;s data</span></li>
+</ul>
+<h3>Not in the app yet</h3><ul>
+<li class="todo"><span class="box"></span><span><span class="chip" style="--c:#0969da">FastAPI</span>Unit tests with a fake LLM</span></li>
+<li class="todo"><span class="box"></span><span><span class="chip" style="--c:#8250df">Microservices</span>Docker and settings from the environment</span></li>
+<li class="todo"><span class="box"></span><span><span class="chip" style="--c:#1a7f37">LLM calls</span>Fine-tuning (needs data)</span></li>
+</ul>
+</div></section>
+<div class="grid">
+<section class="card" style="--accent:#0969da">
+<h2>1. FastAPI</h2>
+<p class="desc">The framework itself: building, documenting, structuring, testing and shipping an API.</p>
+<div class="progress"><div class="bar" style="width:51%"></div></div><p class="count">20 of 39 covered</p>
+<div class="body">
+<h3>Foundations</h3><ul>
 <li class="done"><span class="box">✓</span><span>HTTP basics: methods (GET/POST/PUT/PATCH/DELETE), status codes, headers, JSON bodies</span></li>
 <li class="done"><span class="box">✓</span><span>REST design: resources as nouns, versioned URLs like <code>/v1/...</code></span></li>
-<li class="done"><span class="box">✓</span><span>Python type hints: basic types, <code>list[str]</code>, <code>str | None</code>, <code>Literal</code>, <code>Annotated</code>; plain Python ignores them, FastAPI uses them to convert, validate and document</span></li>
+<li class="done"><span class="box">✓</span><span>Python type hints: FastAPI uses them to convert, validate and document</span></li>
 <li class="done"><span class="box">✓</span><span>async/await: what an event loop is, when <code>async def</code> helps</span></li>
 </ul>
-<h2>2. Core FastAPI</h2>
-<ul class="tasks">
+<h3>Core</h3><ul>
 <li class="done"><span class="box">✓</span><span>Creating the app, routes, running with uvicorn</span></li>
 <li class="done"><span class="box">✓</span><span>Path parameters, query parameters, request bodies</span></li>
 <li class="done"><span class="box">✓</span><span>Pydantic models for input and output, <code>response_model</code></span></li>
-<li class="done"><span class="box">✓</span><span>Validation: <code>Field</code>, constraints, custom validators, <code>extra=&quot;forbid&quot;</code></span></li>
 <li class="done"><span class="box">✓</span><span>Automatic docs: Swagger at <code>/docs</code>, <code>/openapi.json</code></span></li>
 <li class="todo"><span class="box"></span><span>Tags, summaries and <code>responses={...}</code> so the docs are complete</span></li>
 <li class="todo"><span class="box"></span><span>Streaming responses (<code>StreamingResponse</code>, server-sent events)</span></li>
 <li class="todo"><span class="box"></span><span>WebSockets (basic awareness)</span></li>
 </ul>
-<h2>3. Designing JSON payloads</h2>
-<ul class="tasks">
-<li class="done"><span class="box">✓</span><span>A payload is a contract: write it as Pydantic models, with separate request and response models</span></li>
+<h3>Payload design</h3><ul>
+<li class="done"><span class="box">✓</span><span>A payload is a contract: separate request and response models</span></li>
 <li class="done"><span class="box">✓</span><span>Consistent naming and standard formats: <code>snake_case</code>, ISO 8601 dates, UTC timestamps</span></li>
-<li class="done"><span class="box">✓</span><span>Limits on every field and list, fixed choices with <code>Literal</code>, unknown fields rejected</span></li>
 <li class="done"><span class="box">✓</span><span>Sensible defaults; required fields kept to the minimum</span></li>
 <li class="done"><span class="box">✓</span><span>Response envelope <code>{&quot;data&quot;: ..., &quot;meta&quot;: ...}</code> with a request ID</span></li>
 <li class="done"><span class="box">✓</span><span>One error shape everywhere</span></li>
 <li class="done"><span class="box">✓</span><span>Versioning: adding an optional field is safe; renaming or removing one needs <code>/v2</code></span></li>
 <li class="done"><span class="box">✓</span><span>Return evidence with conclusions; example payloads shown in <code>/docs</code></span></li>
-<li class="todo"><span class="box"></span><span>Partial updates (PATCH): all-optional models, &quot;missing&quot; vs <code>null</code> (<code>exclude_unset</code>)</span></li>
-<li class="todo"><span class="box"></span><span>Pagination in responses (<code>items</code>, <code>next_cursor</code>, <code>total</code>; limit/offset or cursor)</span></li>
+<li class="todo"><span class="box"></span><span>Partial updates (PATCH): &quot;missing&quot; vs <code>null</code> (<code>exclude_unset</code>)</span></li>
+<li class="todo"><span class="box"></span><span>Pagination in responses (<code>items</code>, <code>next_cursor</code>, <code>total</code>)</span></li>
 <li class="todo"><span class="box"></span><span>Idempotency keys, so a retried POST doesn&#x27;t create the same thing twice</span></li>
 <li class="todo"><span class="box"></span><span>Bulk payloads: a list of items in, a result per item out</span></li>
 </ul>
-<h2>4. Building microservices</h2>
-<ul class="tasks">
+<h3>Structure and errors</h3><ul>
+<li class="done"><span class="box">✓</span><span>Dependency injection with <code>Depends</code></span></li>
+<li class="done"><span class="box">✓</span><span>Lifespan: startup and shutdown, shared clients</span></li>
+<li class="done"><span class="box">✓</span><span><code>HTTPException</code> and custom exception handlers</span></li>
+<li class="done"><span class="box">✓</span><span>Middleware: request IDs, body size limits, timing</span></li>
+<li class="todo"><span class="box"></span><span><code>APIRouter</code>: splitting routes into files</span></li>
+<li class="todo"><span class="box"></span><span>Project layout: <code>routers/</code>, <code>models/</code>, <code>services/</code>, <code>core/config.py</code></span></li>
+</ul>
+<h3>Data</h3><ul>
+<li class="todo"><span class="box"></span><span>An ORM: SQLAlchemy (or SQLModel), with sessions handed out through <code>Depends</code></span></li>
+<li class="todo"><span class="box"></span><span>Database migrations with Alembic</span></li>
+<li class="todo"><span class="box"></span><span>Async database drivers (asyncpg for Postgres)</span></li>
+</ul>
+<h3>Testing</h3><ul>
+<li class="todo"><span class="box"></span><span><code>pytest</code> + FastAPI&#x27;s <code>TestClient</code></span></li>
+<li class="todo"><span class="box"></span><span>Overriding dependencies in tests (<code>app.dependency_overrides</code>)</span></li>
+<li class="todo"><span class="box"></span><span>Mocking outside calls</span></li>
+<li class="todo"><span class="box"></span><span>Test coverage</span></li>
+</ul>
+<h3>Production</h3><ul>
+<li class="done"><span class="box">✓</span><span>Logging with request IDs (structured logging still to do)</span></li>
+<li class="todo"><span class="box"></span><span>Running with multiple workers (<code>uvicorn --workers</code>, or gunicorn)</span></li>
+<li class="todo"><span class="box"></span><span>Pinned dependencies (<code>requirements.txt</code> with versions, or <code>uv</code> / Poetry)</span></li>
+<li class="todo"><span class="box"></span><span>Basic CI: run the tests on every push</span></li>
+</ul>
+</div></section>
+<section class="card" style="--accent:#cf222e">
+<h2>2. Validation &amp; security</h2>
+<p class="desc">What comes in and what goes out: validation, authentication, authorization, sanitisation and attacks, including prompt injection.</p>
+<div class="progress"><div class="bar" style="width:70%"></div></div><p class="count">19 of 27 covered</p>
+<div class="body">
+<h3>Validation</h3><ul>
+<li class="done"><span class="box">✓</span><span>Types, <code>Field</code> constraints (length, pattern, ranges), <code>Literal</code> for fixed choices</span></li>
+<li class="done"><span class="box">✓</span><span>Limits on every field and list</span></li>
+<li class="done"><span class="box">✓</span><span><code>@field_validator</code> and <code>@model_validator</code> (cross-field rules)</span></li>
+<li class="done"><span class="box">✓</span><span><code>extra=&quot;forbid&quot;</code>: unknown fields rejected (blocks mass assignment)</span></li>
+<li class="done"><span class="box">✓</span><span>Path and query parameter validation</span></li>
+</ul>
+<h3>Authentication (who are you?)</h3><ul>
+<li class="done"><span class="box">✓</span><span>Password hashing; never storing plain passwords</span></li>
+<li class="done"><span class="box">✓</span><span>A login endpoint that issues a JWT; <code>HTTPBearer</code> to read it</span></li>
+<li class="done"><span class="box">✓</span><span>Checking tokens properly: expiry, issuer, audience, a fixed algorithm list</span></li>
+<li class="done"><span class="box">✓</span><span>Login lockout after repeated failures (429)</span></li>
+<li class="done"><span class="box">✓</span><span>API keys for service-to-service calls, compared in constant time</span></li>
+<li class="todo"><span class="box"></span><span>Token expiry and refresh tokens</span></li>
+<li class="todo"><span class="box"></span><span>OAuth2 / OpenID Connect with a company identity provider (verifying tokens with JWKS)</span></li>
+<li class="todo"><span class="box"></span><span>Logout and revoking tokens</span></li>
+<li class="todo"><span class="box"></span><span>Where the client keeps the token: <code>Authorization</code> header vs cookies</span></li>
+</ul>
+<h3>Authorization (what may you do?)</h3><ul>
+<li class="done"><span class="box">✓</span><span>Roles and scopes; 401 (who are you?) vs 403 (not allowed)</span></li>
+<li class="done"><span class="box">✓</span><span>Ownership checks: a user can only reach their own records</span></li>
+</ul>
+<h3>Sanitisation</h3><ul>
+<li class="done"><span class="box">✓</span><span>Unicode normalisation, removing control and zero-width characters</span></li>
+<li class="done"><span class="box">✓</span><span>Length limits, trimming</span></li>
+<li class="done"><span class="box">✓</span><span>Masking PII before logging or sending to an LLM</span></li>
+<li class="todo"><span class="box"></span><span>HTML escaping when output is shown in a browser (XSS)</span></li>
+</ul>
+<h3>Attacks (OWASP API Top 10)</h3><ul>
+<li class="done"><span class="box">✓</span><span>SQL injection → parameterised queries</span></li>
+<li class="done"><span class="box">✓</span><span>Rate limiting and request body size limits (413)</span></li>
+<li class="done"><span class="box">✓</span><span>Not leaking internals in error messages</span></li>
+<li class="done"><span class="box">✓</span><span>Prompt injection, in user input and hidden inside data; data fenced in tags</span></li>
+<li class="todo"><span class="box"></span><span>CORS settings</span></li>
+<li class="todo"><span class="box"></span><span>Secrets only from the environment or a secret manager</span></li>
+<li class="todo"><span class="box"></span><span>HTTPS / TLS in production; dependency vulnerability scanning</span></li>
+</ul>
+</div></section>
+<section class="card" style="--accent:#8250df">
+<h2>3. Microservices</h2>
+<p class="desc">How a service takes input, owns its data and works with other services.</p>
+<div class="progress"><div class="bar" style="width:64%"></div></div><p class="count">9 of 14 covered</p>
+<div class="body">
+<ul>
 <li class="done"><span class="box">✓</span><span>What a microservice is: one job, its own data, talks to others over HTTP</span></li>
 <li class="done"><span class="box">✓</span><span>How a service takes input: path, query, headers, body</span></li>
 <li class="done"><span class="box">✓</span><span>One request step by step: server → middleware → validation → dependencies → handler → response</span></li>
@@ -69,83 +187,72 @@
 <li class="done"><span class="box">✓</span><span>Concurrent calls with <code>asyncio.gather</code></span></li>
 <li class="done"><span class="box">✓</span><span>Health checks (readiness checks still to do)</span></li>
 <li class="done"><span class="box">✓</span><span>Stateless services, so several copies can run side by side</span></li>
-<li class="todo"><span class="box"></span><span>Settings from environment variables (<code>pydantic-settings</code>), with no secrets in code</span></li>
+<li class="todo"><span class="box"></span><span>Settings from environment variables (<code>pydantic-settings</code>)</span></li>
 <li class="todo"><span class="box"></span><span>Retries with backoff (e.g. <code>tenacity</code>)</span></li>
-<li class="todo"><span class="box"></span><span>Long-running work: the job pattern, <code>BackgroundTasks</code>, and when to use a real queue (Celery, RQ)</span></li>
+<li class="todo"><span class="box"></span><span>Long-running work: the job pattern, <code>BackgroundTasks</code>, real queues (Celery, RQ)</span></li>
 <li class="todo"><span class="box"></span><span>Message queues between services (Kafka, RabbitMQ: awareness)</span></li>
 <li class="todo"><span class="box"></span><span>Docker: a Dockerfile per service, docker-compose to run several together</span></li>
 </ul>
-<h2>5. Structuring a real app</h2>
-<ul class="tasks">
-<li class="todo"><span class="box"></span><span><code>APIRouter</code>: splitting routes into files</span></li>
-<li class="done"><span class="box">✓</span><span>Dependency injection with <code>Depends</code></span></li>
-<li class="done"><span class="box">✓</span><span>Lifespan: startup and shutdown, shared clients</span></li>
-<li class="todo"><span class="box"></span><span>Project layout: <code>routers/</code>, <code>models/</code>, <code>services/</code>, <code>core/config.py</code></span></li>
+</div></section>
+<section class="card" style="--accent:#1a7f37">
+<h2>4. LLM calls</h2>
+<p class="desc">Calling an LLM from code, using it for reasoning inside a service, feeding its output back, and improving the results.</p>
+<div class="progress"><div class="bar" style="width:62%"></div></div><p class="count">16 of 26 covered</p>
+<div class="body">
+<h3>Calling an LLM</h3><ul>
+<li class="done"><span class="box">✓</span><span>An LLM call is an HTTP POST to <code>/chat/completions</code> with <code>messages</code></span></li>
+<li class="done"><span class="box">✓</span><span>OpenAI-compatible endpoints work for many models by changing base URL and key</span></li>
+<li class="done"><span class="box">✓</span><span>Parameters: <code>temperature</code>, <code>max_tokens</code>, model name</span></li>
+<li class="done"><span class="box">✓</span><span>Structured output: a JSON schema in the request, the answer validated with Pydantic</span></li>
+<li class="done"><span class="box">✓</span><span>Handling errors and timeouts</span></li>
+<li class="done"><span class="box">✓</span><span>Recording tokens and time per call</span></li>
+<li class="todo"><span class="box"></span><span>API keys from the environment for every provider</span></li>
+<li class="todo"><span class="box"></span><span>Streaming tokens to the client</span></li>
+<li class="todo"><span class="box"></span><span>Official SDKs vs raw HTTP: when to use which</span></li>
 </ul>
-<h2>6. Errors and middleware</h2>
-<ul class="tasks">
-<li class="done"><span class="box">✓</span><span><code>HTTPException</code>, custom exception handlers, one consistent error shape</span></li>
-<li class="done"><span class="box">✓</span><span>Middleware: request IDs, body size limits, timing</span></li>
-<li class="todo"><span class="box"></span><span>CORS</span></li>
+<h3>LLM inside a service</h3><ul>
+<li class="done"><span class="box">✓</span><span>LLM behind its own API endpoint</span></li>
+<li class="done"><span class="box">✓</span><span>Split of work: code calculates the numbers, the LLM explains them</span></li>
+<li class="done"><span class="box">✓</span><span>Slow calls: async, timeouts, telling the caller when the LLM is down</span></li>
+<li class="todo"><span class="box"></span><span>Fallback when the LLM fails (cached or rule-based answer)</span></li>
+<li class="todo"><span class="box"></span><span>Caching repeated LLM calls</span></li>
 </ul>
-<h2>7. Security</h2>
-<h3>Authentication (who are you?)</h3>
-<ul class="tasks">
-<li class="done"><span class="box">✓</span><span>Password hashing; never storing plain passwords</span></li>
-<li class="done"><span class="box">✓</span><span>A login endpoint that issues a JWT; <code>HTTPBearer</code> / OAuth2 password flow to read it</span></li>
-<li class="done"><span class="box">✓</span><span>Checking tokens properly: expiry, issuer, audience, a fixed algorithm list</span></li>
-<li class="done"><span class="box">✓</span><span>Login lockout after repeated failures (429)</span></li>
-<li class="done"><span class="box">✓</span><span>API keys for service-to-service calls, compared in constant time</span></li>
-<li class="todo"><span class="box"></span><span>Token expiry and refresh tokens: short-lived access tokens, a refresh token to get a new one</span></li>
-<li class="todo"><span class="box"></span><span>OAuth2 / OpenID Connect with a company identity provider (Azure AD, Okta, Google): the service only verifies their tokens, using the provider&#x27;s public keys (JWKS)</span></li>
-<li class="todo"><span class="box"></span><span>Logout and revoking tokens (a JWT stays valid until it expires)</span></li>
-<li class="todo"><span class="box"></span><span>Where the client keeps the token: <code>Authorization</code> header vs cookies</span></li>
+<h3>Feeding output back to an LLM</h3><ul>
+<li class="done"><span class="box">✓</span><span>Repair loop: check the answer in code, send the errors back, ask again</span></li>
+<li class="done"><span class="box">✓</span><span>Reviewer call: a second LLM call checks the first (LLM-as-judge)</span></li>
+<li class="done"><span class="box">✓</span><span>Knowing the limits: small models are weak judges; checks in code catch more</span></li>
+<li class="todo"><span class="box"></span><span>Tool-calling loop: the LLM asks for a tool, code runs it, the result goes back</span></li>
+<li class="todo"><span class="box"></span><span>Multi-step chains, passing structured output between steps</span></li>
 </ul>
-<h3>Authorization (what may you do?)</h3>
-<ul class="tasks">
-<li class="done"><span class="box">✓</span><span>Roles and scopes; 401 (who are you?) vs 403 (not allowed)</span></li>
-<li class="done"><span class="box">✓</span><span>Ownership checks: a user can only reach their own records</span></li>
+<h3>Improving</h3><ul>
+<li class="done"><span class="box">✓</span><span>Prompt engineering: role, rules, delimiters, examples, versioned prompts</span></li>
+<li class="done"><span class="box">✓</span><span>Guardrails in code: numbers must come from the facts, allowed values, no advice, no PII</span></li>
+<li class="done"><span class="box">✓</span><span>Testing LLM output: an eval set, several runs per case, comparing prompt versions</span></li>
+<li class="done"><span class="box">✓</span><span>Fixing the input data instead of the prompt when that is the real cause</span></li>
+<li class="todo"><span class="box"></span><span>Unit tests with a fake LLM</span></li>
+<li class="todo"><span class="box"></span><span>Logging prompts and answers for monitoring</span></li>
+<li class="todo"><span class="box"></span><span>Fine-tuning: when to fine-tune vs prompt vs RAG, LoRA basics</span></li>
 </ul>
-<h3>Other protections</h3>
-<ul class="tasks">
-<li class="done"><span class="box">✓</span><span>Rate limiting, input sanitisation, prompt injection</span></li>
-<li class="todo"><span class="box"></span><span>HTTPS in production</span></li>
+</div></section>
+<section class="card" style="--accent:#9a6700">
+<h2>5. MCP</h2>
+<p class="desc">Offering tools to AI apps with the Model Context Protocol, and securing them.</p>
+<div class="progress"><div class="bar" style="width:73%"></div></div><p class="count">8 of 11 covered</p>
+<div class="body">
+<ul>
+<li class="done"><span class="box">✓</span><span>What MCP is: a standard way for AI apps to discover and call tools</span></li>
+<li class="done"><span class="box">✓</span><span>Tools from Python functions (type hints become the tool schema)</span></li>
+<li class="done"><span class="box">✓</span><span>Transports: stdio (local) vs streamable HTTP (remote)</span></li>
+<li class="done"><span class="box">✓</span><span>MCP client: connect, list tools, call tools</span></li>
+<li class="done"><span class="box">✓</span><span>Auth: bearer token on every request, token verification, required scopes</span></li>
+<li class="done"><span class="box">✓</span><span>401 with <code>WWW-Authenticate</code> pointing to the protected-resource metadata</span></li>
+<li class="done"><span class="box">✓</span><span>Forwarding the user&#x27;s identity to the backend API so its permission rules still apply</span></li>
+<li class="done"><span class="box">✓</span><span>Tool errors returned to the client as errors, not crashes</span></li>
+<li class="todo"><span class="box"></span><span>Full OAuth 2.1 flow with an authorization server</span></li>
+<li class="todo"><span class="box"></span><span>MCP Inspector for testing a server by hand</span></li>
+<li class="todo"><span class="box"></span><span>Resources and prompts (the other two MCP features besides tools)</span></li>
 </ul>
-<h2>8. Data</h2>
-<ul class="tasks">
-<li class="done"><span class="box">✓</span><span>Raw SQL with parameters, never string formatting</span></li>
-<li class="todo"><span class="box"></span><span>An ORM: SQLAlchemy (or SQLModel), with sessions handed out through <code>Depends</code></span></li>
-<li class="todo"><span class="box"></span><span>Database migrations with Alembic</span></li>
-<li class="todo"><span class="box"></span><span>Async database drivers (asyncpg for Postgres)</span></li>
-</ul>
-<h2>9. Testing</h2>
-<ul class="tasks">
-<li class="todo"><span class="box"></span><span><code>pytest</code> + FastAPI&#x27;s <code>TestClient</code> (or <code>httpx.AsyncClient</code> for async tests)</span></li>
-<li class="todo"><span class="box"></span><span>Overriding dependencies in tests (<code>app.dependency_overrides</code>)</span></li>
-<li class="todo"><span class="box"></span><span>Mocking outside calls</span></li>
-<li class="todo"><span class="box"></span><span>Test coverage</span></li>
-</ul>
-<h2>10. Production</h2>
-<ul class="tasks">
-<li class="done"><span class="box">✓</span><span>Logging with request IDs (structured logging still to do)</span></li>
-<li class="todo"><span class="box"></span><span>Running with multiple workers (<code>uvicorn --workers</code>, or gunicorn)</span></li>
-<li class="todo"><span class="box"></span><span>Pinned dependencies (<code>requirements.txt</code> with versions, or <code>uv</code> / Poetry)</span></li>
-<li class="todo"><span class="box"></span><span>Basic CI: run the tests on every push</span></li>
-</ul>
-<h2>11. AI and LLM services</h2>
-<ul class="tasks">
-<li class="done"><span class="box">✓</span><span>An LLM behind an API, structured output, guardrails</span></li>
-<li class="todo"><span class="box"></span><span>Streaming LLM responses to the client</span></li>
-<li class="done"><span class="box">✓</span><span>Exposing an API as MCP tools</span></li>
-<li class="todo"><span class="box"></span><span>Caching repeated LLM calls (in memory, or Redis)</span></li>
-</ul>
-<h2>Next up</h2>
-<ol class="next">
-<li>Testing: pytest, TestClient, dependency overrides</li>
-<li>APIRouter + settings: structure a service the way a team repo looks</li>
-<li>SQLAlchemy + Alembic</li>
-<li>Docker</li>
-<li>Streaming responses</li>
-</ol>
+</div></section>
+</div>
 </body>
 </html>
