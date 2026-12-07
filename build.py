@@ -34,6 +34,8 @@ for line in (HERE / "README.md").read_text().splitlines():
         body.append(f'<li class="{"done" if ticked else "todo"}"><span class="box">{"✓" if ticked else ""}</span><span>{inline(task.group(2))}</span></li>')
     elif number:
         body.append(f"<li>{inline(number.group(1))}</li>")
+    elif line.startswith("### "):
+        body.append(f"<h3>{inline(line[4:])}</h3>")
     elif line.startswith("## "):
         body.append(f"<h2>{inline(line[3:])}</h2>")
     elif line.startswith("# "):
@@ -58,6 +60,7 @@ page = f"""<!DOCTYPE html>
   body {{ font-family: -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; color: #1f2328; line-height: 1.55; }}
   h1 {{ margin-bottom: 4px; }}
   h2 {{ margin-top: 32px; padding-bottom: 4px; border-bottom: 1px solid #d0d7de; font-size: 1.2rem; }}
+  h3 {{ margin: 18px 0 4px; font-size: 1rem; color: #57606a; }}
   code {{ background: #f3f4f6; padding: 1px 5px; border-radius: 4px; font-size: 0.9em; white-space: nowrap; }}
   ul.tasks {{ list-style: none; padding: 0; }}
   ul.tasks li {{ display: flex; gap: 10px; padding: 4px 0; }}

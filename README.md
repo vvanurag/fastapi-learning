@@ -46,10 +46,24 @@ Live page: https://vvanurag.github.io/fastapi-learning/
 - [ ] CORS
 
 ## 6. Security
-- [x] Password hashing, JWT tokens, `HTTPBearer` / OAuth2 password flow
-- [x] Authorization: roles and scopes, 401 vs 403
+
+### Authentication (who are you?)
+- [x] Password hashing; never storing plain passwords
+- [x] A login endpoint that issues a JWT; `HTTPBearer` / OAuth2 password flow to read it
+- [x] Checking tokens properly: expiry, issuer, audience, a fixed algorithm list
+- [x] Login lockout after repeated failures (429)
+- [x] API keys for service-to-service calls, compared in constant time
+- [ ] Token expiry and refresh tokens: short-lived access tokens, a refresh token to get a new one
+- [ ] OAuth2 / OpenID Connect with a company identity provider (Azure AD, Okta, Google): the service only verifies their tokens, using the provider's public keys (JWKS)
+- [ ] Logout and revoking tokens (a JWT stays valid until it expires)
+- [ ] Where the client keeps the token: `Authorization` header vs cookies
+
+### Authorization (what may you do?)
+- [x] Roles and scopes; 401 (who are you?) vs 403 (not allowed)
+- [x] Ownership checks: a user can only reach their own records
+
+### Other protections
 - [x] Rate limiting, input sanitisation, prompt injection
-- [x] API keys for service-to-service calls
 - [ ] HTTPS in production
 
 ## 7. Data

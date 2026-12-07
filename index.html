@@ -8,6 +8,7 @@
   body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; color: #1f2328; line-height: 1.55; }
   h1 { margin-bottom: 4px; }
   h2 { margin-top: 32px; padding-bottom: 4px; border-bottom: 1px solid #d0d7de; font-size: 1.2rem; }
+  h3 { margin: 18px 0 4px; font-size: 1rem; color: #57606a; }
   code { background: #f3f4f6; padding: 1px 5px; border-radius: 4px; font-size: 0.9em; white-space: nowrap; }
   ul.tasks { list-style: none; padding: 0; }
   ul.tasks li { display: flex; gap: 10px; padding: 4px 0; }
@@ -21,7 +22,7 @@
 </head>
 <body>
 <h1>FastAPI learning path</h1>
-<div class="progress"><div class="bar" style="width:54%"></div></div><p class="count">32 of 59 topics covered (54%)</p>
+<div class="progress"><div class="bar" style="width:54%"></div></div><p class="count">36 of 67 topics covered (54%)</p>
 <p>Topics to learn as a software developer working with FastAPI, in learning order.</p>
 <p>Ticked items are ones I have covered with hands-on code.</p>
 <h2>1. Foundations</h2>
@@ -70,11 +71,26 @@
 <li class="todo"><span class="box"></span><span>CORS</span></li>
 </ul>
 <h2>6. Security</h2>
+<h3>Authentication (who are you?)</h3>
 <ul class="tasks">
-<li class="done"><span class="box">✓</span><span>Password hashing, JWT tokens, <code>HTTPBearer</code> / OAuth2 password flow</span></li>
-<li class="done"><span class="box">✓</span><span>Authorization: roles and scopes, 401 vs 403</span></li>
+<li class="done"><span class="box">✓</span><span>Password hashing; never storing plain passwords</span></li>
+<li class="done"><span class="box">✓</span><span>A login endpoint that issues a JWT; <code>HTTPBearer</code> / OAuth2 password flow to read it</span></li>
+<li class="done"><span class="box">✓</span><span>Checking tokens properly: expiry, issuer, audience, a fixed algorithm list</span></li>
+<li class="done"><span class="box">✓</span><span>Login lockout after repeated failures (429)</span></li>
+<li class="done"><span class="box">✓</span><span>API keys for service-to-service calls, compared in constant time</span></li>
+<li class="todo"><span class="box"></span><span>Token expiry and refresh tokens: short-lived access tokens, a refresh token to get a new one</span></li>
+<li class="todo"><span class="box"></span><span>OAuth2 / OpenID Connect with a company identity provider (Azure AD, Okta, Google): the service only verifies their tokens, using the provider&#x27;s public keys (JWKS)</span></li>
+<li class="todo"><span class="box"></span><span>Logout and revoking tokens (a JWT stays valid until it expires)</span></li>
+<li class="todo"><span class="box"></span><span>Where the client keeps the token: <code>Authorization</code> header vs cookies</span></li>
+</ul>
+<h3>Authorization (what may you do?)</h3>
+<ul class="tasks">
+<li class="done"><span class="box">✓</span><span>Roles and scopes; 401 (who are you?) vs 403 (not allowed)</span></li>
+<li class="done"><span class="box">✓</span><span>Ownership checks: a user can only reach their own records</span></li>
+</ul>
+<h3>Other protections</h3>
+<ul class="tasks">
 <li class="done"><span class="box">✓</span><span>Rate limiting, input sanitisation, prompt injection</span></li>
-<li class="done"><span class="box">✓</span><span>API keys for service-to-service calls</span></li>
 <li class="todo"><span class="box"></span><span>HTTPS in production</span></li>
 </ul>
 <h2>7. Data</h2>
