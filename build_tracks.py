@@ -36,11 +36,16 @@ def track_key(name):
     return "Capstone" if name.startswith("Capstone") else name
 
 
-title, intro, tracks = "", [], []
+title, intro, tracks, goals, goals_title, in_goals = "", [], [], [], "", False
 for line in (HERE / "tracks.md").read_text().splitlines():
     if line.startswith("# "):
         title = line[2:]
+    elif line.startswith("## Goals:"):
+        goals_title, in_goals = line[len("## Goals:"):].strip(), True
+    elif in_goals and (g := re.match(r"- (?:\{([^}]+)\} )?(.*)", line)):
+        goals.append((g.group(1), g.group(2)))
     elif line.startswith("## "):
+        in_goals = False
         tracks.append({"name": line[3:], "key": track_key(line[3:]), "desc": "", "parts": []})
     elif line.startswith("### "):
         tracks[-1]["parts"].append(("group", line[4:]))
@@ -174,6 +179,11 @@ capstone_html = f"""<section class="capstone-app">
 <p class="missing"><strong>Not in the app yet:</strong> {" · ".join(inline(m) for m in missing)}</p>
 </section>"""
 
+goal_tiles = "".join(
+    f'<li style="--c:{COLOURS.get(tag, GREY)}"><span class="n">{i}</span><span>{inline(text)}</span></li>'
+    for i, (tag, text) in enumerate(goals, 1))
+goals_html = f'<section class="goals"><h2>{inline(goals_title)}</h2><ol>{goal_tiles}</ol></section>' if goals else ""
+
 cards, capstone_cards, total_done, total = [], [], 0, 0
 for t in tracks:
     html_card, d, n = card(t)
@@ -234,6 +244,14 @@ page = f"""<!DOCTYPE html>
   .capstone h3 {{ break-after: avoid; }}
   .capstone li {{ break-inside: avoid; }}
   .chip {{ display: inline-block; font-size: 0.72rem; font-weight: 600; color: var(--c); border: 1px solid var(--c); border-radius: 10px; padding: 0 7px; margin-right: 6px; white-space: nowrap; }}
+  .goals {{ margin-top: 24px; }}
+  .goals h2 {{ font-size: 1rem; margin: 0 0 10px; }}
+  .goals ol {{ list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }}
+  @media (max-width: 1100px) {{ .goals ol {{ grid-template-columns: repeat(3, minmax(0, 1fr)); }} }}
+  @media (max-width: 640px) {{ .goals ol {{ grid-template-columns: 1fr; }} }}
+  .goals li {{ display: flex; gap: 10px; align-items: flex-start; background: white; border: 1px solid #d0d7de; border-top: 3px solid var(--c); border-radius: 8px; padding: 10px 12px; font-size: 0.9rem; }}
+  .goals .n {{ flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--c); color: white; font-weight: 700; font-size: 0.8rem; line-height: 22px; text-align: center; }}
+  .grid {{ margin-top: 24px; }}
 </style>
 </head>
 <body>
@@ -243,6 +261,7 @@ page = f"""<!DOCTYPE html>
 <div class="overall"><div style="width:{pct}%"></div></div>
 <p>{total_done} of {total} topics covered across the five tracks ({pct}%) · <a href="list.html">see it as one list</a></p>
 </header>
+{goals_html}
 <div class="grid">
 {chr(10).join(cards)}
 </div>

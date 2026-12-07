@@ -3,6 +3,14 @@
 The same learning path, split into five parallel tracks, plus one working app that ties them together (at the bottom).
 Ticked = covered with hands-on code.
 
+## Goals: What I set out to learn
+- {FastAPI} FastAPI: how to design JSON payloads, validation, authentication, sanitization, avoiding cyber attacks
+- {Microservices} Python microservices
+- {Web} Web application interview questions
+- {LLM calls} LLM calls from an API
+- {MCP} MCP and authentication
+- {Capstone} A banking use case that brings it all together
+
 ## 1. FastAPI
 The framework itself: building, documenting, structuring, testing and shipping an API.
 
