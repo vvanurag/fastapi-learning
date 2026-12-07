@@ -180,9 +180,8 @@ capstone_html = f"""<section class="capstone-app">
 </section>"""
 
 goal_tiles = "".join(
-    f'<li style="--c:{COLOURS.get(tag, GREY)}"><span class="n">{i}</span><span>{inline(text)}</span></li>'
-    for i, (tag, text) in enumerate(goals, 1))
-goals_html = f'<section class="goals"><h2>{inline(goals_title)}</h2><ol>{goal_tiles}</ol></section>' if goals else ""
+    f'<li style="--c:{COLOURS.get(tag, GREY)}">{inline(text)}</li>' for tag, text in goals)
+goals_html = f'<section class="goals"><h2>{inline(goals_title)}</h2><ul>{goal_tiles}</ul></section>' if goals else ""
 
 cards, capstone_cards, total_done, total = [], [], 0, 0
 for t in tracks:
@@ -245,12 +244,10 @@ page = f"""<!DOCTYPE html>
   .capstone li {{ break-inside: avoid; }}
   .chip {{ display: inline-block; font-size: 0.72rem; font-weight: 600; color: var(--c); border: 1px solid var(--c); border-radius: 10px; padding: 0 7px; margin-right: 6px; white-space: nowrap; }}
   .goals {{ margin-top: 24px; }}
-  .goals h2 {{ font-size: 1rem; margin: 0 0 10px; }}
-  .goals ol {{ list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }}
-  @media (max-width: 1100px) {{ .goals ol {{ grid-template-columns: repeat(3, minmax(0, 1fr)); }} }}
-  @media (max-width: 640px) {{ .goals ol {{ grid-template-columns: 1fr; }} }}
-  .goals li {{ display: flex; gap: 10px; align-items: flex-start; background: white; border: 1px solid #d0d7de; border-top: 3px solid var(--c); border-radius: 8px; padding: 10px 12px; font-size: 0.9rem; }}
-  .goals .n {{ flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--c); color: white; font-weight: 700; font-size: 0.8rem; line-height: 22px; text-align: center; }}
+  .goals h2 {{ font-size: 1rem; margin: 0 0 6px; }}
+  .goals ul {{ list-style: none; padding: 0; margin: 0; }}
+  .goals li {{ position: relative; padding: 2px 0 2px 18px; font-size: 0.95rem; }}
+  .goals li::before {{ content: ""; position: absolute; left: 2px; top: 0.6em; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }}
   .grid {{ margin-top: 24px; }}
 </style>
 </head>

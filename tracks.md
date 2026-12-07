@@ -3,7 +3,7 @@
 The same learning path, split into five parallel tracks, plus one working app that ties them together (at the bottom).
 Ticked = covered with hands-on code.
 
-## Goals: What I set out to learn
+## Goals: Learning goals
 - {FastAPI} FastAPI: how to design JSON payloads, validation, authentication, sanitization, avoiding cyber attacks
 - {Microservices} Python microservices
 - {Web} Web application interview questions
