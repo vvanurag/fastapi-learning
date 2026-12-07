@@ -21,7 +21,7 @@
 </head>
 <body>
 <h1>FastAPI learning path</h1>
-<div class="progress"><div class="bar" style="width:50%"></div></div><p class="count">24 of 48 topics covered (50%)</p>
+<div class="progress"><div class="bar" style="width:54%"></div></div><p class="count">32 of 59 topics covered (54%)</p>
 <p>Topics to learn as a software developer working with FastAPI, in learning order.</p>
 <p>Ticked items are ones I have covered with hands-on code.</p>
 <h2>1. Foundations</h2>
@@ -40,7 +40,22 @@
 <li class="done"><span class="box">✓</span><span>Automatic docs: Swagger at <code>/docs</code>, <code>/openapi.json</code></span></li>
 <li class="todo"><span class="box"></span><span>Tags, summaries and <code>responses={...}</code> so the docs are complete</span></li>
 </ul>
-<h2>3. Structuring a real app</h2>
+<h2>3. Designing JSON payloads</h2>
+<ul class="tasks">
+<li class="done"><span class="box">✓</span><span>A payload is a contract: write it as Pydantic models, with separate request and response models</span></li>
+<li class="done"><span class="box">✓</span><span>Nested objects for related fields (e.g. <code>period: {start, end}</code>); <code>snake_case</code> names, ISO 8601 dates, UTC timestamps</span></li>
+<li class="done"><span class="box">✓</span><span>Limits on every field and list, fixed choices with <code>Literal</code>, unknown fields rejected</span></li>
+<li class="done"><span class="box">✓</span><span>Sensible defaults; required fields kept to the minimum</span></li>
+<li class="done"><span class="box">✓</span><span>Response envelope <code>{&quot;data&quot;: ..., &quot;meta&quot;: ...}</code> with a request ID</span></li>
+<li class="done"><span class="box">✓</span><span>One error shape everywhere</span></li>
+<li class="done"><span class="box">✓</span><span>Versioning: adding an optional field is safe; renaming or removing one needs <code>/v2</code></span></li>
+<li class="done"><span class="box">✓</span><span>Return evidence with conclusions; example payloads shown in <code>/docs</code></span></li>
+<li class="todo"><span class="box"></span><span>Partial updates (PATCH): all-optional models, &quot;missing&quot; vs <code>null</code> (<code>exclude_unset</code>)</span></li>
+<li class="todo"><span class="box"></span><span>Pagination in responses (<code>items</code>, <code>next_cursor</code>, <code>total</code>; limit/offset or cursor)</span></li>
+<li class="todo"><span class="box"></span><span>Idempotency keys, so a retried POST doesn&#x27;t create the same thing twice</span></li>
+<li class="todo"><span class="box"></span><span>Bulk payloads: a list of items in, a result per item out</span></li>
+</ul>
+<h2>4. Structuring a real app</h2>
 <ul class="tasks">
 <li class="todo"><span class="box"></span><span><code>APIRouter</code>: splitting routes into files</span></li>
 <li class="done"><span class="box">✓</span><span>Dependency injection with <code>Depends</code></span></li>
@@ -48,13 +63,13 @@
 <li class="done"><span class="box">✓</span><span>Lifespan: startup and shutdown, shared clients</span></li>
 <li class="todo"><span class="box"></span><span>Project layout: <code>routers/</code>, <code>models/</code>, <code>services/</code>, <code>core/config.py</code></span></li>
 </ul>
-<h2>4. Errors and middleware</h2>
+<h2>5. Errors and middleware</h2>
 <ul class="tasks">
 <li class="done"><span class="box">✓</span><span><code>HTTPException</code>, custom exception handlers, one consistent error shape</span></li>
 <li class="done"><span class="box">✓</span><span>Middleware: request IDs, body size limits, timing</span></li>
 <li class="todo"><span class="box"></span><span>CORS</span></li>
 </ul>
-<h2>5. Security</h2>
+<h2>6. Security</h2>
 <ul class="tasks">
 <li class="done"><span class="box">✓</span><span>Password hashing, JWT tokens, <code>HTTPBearer</code> / OAuth2 password flow</span></li>
 <li class="done"><span class="box">✓</span><span>Authorization: roles and scopes, 401 vs 403</span></li>
@@ -62,15 +77,14 @@
 <li class="done"><span class="box">✓</span><span>API keys for service-to-service calls</span></li>
 <li class="todo"><span class="box"></span><span>HTTPS in production</span></li>
 </ul>
-<h2>6. Data</h2>
+<h2>7. Data</h2>
 <ul class="tasks">
 <li class="done"><span class="box">✓</span><span>Raw SQL with parameters, never string formatting</span></li>
 <li class="todo"><span class="box"></span><span>An ORM: SQLAlchemy (or SQLModel), with sessions handed out through <code>Depends</code></span></li>
 <li class="todo"><span class="box"></span><span>Database migrations with Alembic</span></li>
 <li class="todo"><span class="box"></span><span>Async database drivers (asyncpg for Postgres)</span></li>
-<li class="todo"><span class="box"></span><span>Pagination (limit/offset or cursor)</span></li>
 </ul>
-<h2>7. Talking to other services</h2>
+<h2>8. Talking to other services</h2>
 <ul class="tasks">
 <li class="done"><span class="box">✓</span><span><code>httpx.AsyncClient</code>, timeouts, error mapping</span></li>
 <li class="done"><span class="box">✓</span><span>Concurrent calls with <code>asyncio.gather</code></span></li>
@@ -79,14 +93,14 @@
 <li class="todo"><span class="box"></span><span>Streaming responses (<code>StreamingResponse</code>, server-sent events)</span></li>
 <li class="todo"><span class="box"></span><span>WebSockets (basic awareness)</span></li>
 </ul>
-<h2>8. Testing</h2>
+<h2>9. Testing</h2>
 <ul class="tasks">
 <li class="todo"><span class="box"></span><span><code>pytest</code> + FastAPI&#x27;s <code>TestClient</code> (or <code>httpx.AsyncClient</code> for async tests)</span></li>
 <li class="todo"><span class="box"></span><span>Overriding dependencies in tests (<code>app.dependency_overrides</code>)</span></li>
 <li class="todo"><span class="box"></span><span>Mocking outside calls</span></li>
 <li class="todo"><span class="box"></span><span>Test coverage</span></li>
 </ul>
-<h2>9. Production</h2>
+<h2>10. Production</h2>
 <ul class="tasks">
 <li class="done"><span class="box">✓</span><span>Logging with request IDs (structured logging still to do)</span></li>
 <li class="done"><span class="box">✓</span><span>Health checks (readiness checks still to do)</span></li>
@@ -95,7 +109,7 @@
 <li class="todo"><span class="box"></span><span>Pinned dependencies (<code>requirements.txt</code> with versions, or <code>uv</code> / Poetry)</span></li>
 <li class="todo"><span class="box"></span><span>Basic CI: run the tests on every push</span></li>
 </ul>
-<h2>10. AI and LLM services</h2>
+<h2>11. AI and LLM services</h2>
 <ul class="tasks">
 <li class="done"><span class="box">✓</span><span>An LLM behind an API, structured output, guardrails</span></li>
 <li class="todo"><span class="box"></span><span>Streaming LLM responses to the client</span></li>
